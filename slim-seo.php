@@ -5,7 +5,7 @@
  * Description: A lightweight SEO plugin for WordPress.
  * Author:      eLightUp
  * Author URI:  https://elightup.com
- * Version:     1.0.0
+ * Version:     1.1.0
  * Text Domain: slim-seo
  * Domain Path: /languages
  */
@@ -22,3 +22,4 @@ $description = new SlimSEO\MetaTags\Description();
 new SlimSEO\MetaTags\OpenGraph( $title, $description );
 new SlimSEO\MetaTags\Twitter();
 new SlimSEO\Sitemaps\Router();
+new SlimSEO\AttachmentRedirect();
