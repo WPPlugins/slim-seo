@@ -1,19 +1,19 @@
-=== Slim SEO ===
+=== Slim SEO - Fast & Automated WordPress SEO Plugin ===
 Contributors: elightup, rilwis
 Donate link: https://paypal.me/anhtnt
 Tags: seo, search engine optimization, google, facebook, twitter, meta tags, meta description, open graph, twitter card, sitemap, xml sitemap
 Requires at least: 4.5
-Tested up to: 5.0.2
+Tested up to: 5.1
 Requires PHP: 5.6
-Stable tag: 1.1.0
+Stable tag: 1.5.0
 License: GPL v3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
-A lightweight SEO plugin for WordPress.
+A Fast & Automated WordPress SEO Plugin
 
 == Description ==
 
-### A Lightweight SEO Plugin For WordPress
+### A Fast & Automated SEO Plugin For WordPress
 
 Currently there are many SEO plugins for WordPress in the market. But these plugins often have too many options and are very complicated for ordinary users. Access to their configuration section, you will easily get lost in a maze of explanations and options that you sometimes don't understand. Besides, there are ads!
 
@@ -23,7 +23,7 @@ At [eLightUp](https://elightup.com), we believe that SEO should be an integrated
 
 So, we made [**Slim SEO**](https://elightup.com/products/slim-seo/).
 
-**Slim SEO** follow the philosophy of WordPress, decision over option. That means we provide an SEO plugin for WordPress where the configuration has been done automatically. Users do not need to care about their complex and semantic options.
+**Slim SEO** is a full-featured SEO plugin, that's done right! It provides a complete SEO solution for WordPress where the configuration has been done automatically. Users do not need to care about their complex and semantic options.
 
 So what does **Slim SEO** do?
 
@@ -31,41 +31,42 @@ So what does **Slim SEO** do?
 
 [**Slim SEO**](https://elightup.com/products/slim-seo/) helps you do the following jobs automatically:
 
-#### 1. Optimize meta title tag
+#### 1. Meta Tags
 
-The meta title tag is optimized and displayed automatically. You don't need to think about which character to use to separate the title parts, or where to put the site title (after or before the page title). All of these issues are solved by **Slim SEO** automatically and you don't need to configure anything.
+The following meta tags are auto-generated and optimized for the best SEO scores.
 
-#### 2. Optimize meta description tag
+- [Meta title tag](https://github.com/elightup/slim-seo/wiki/Meta-Title-Tag): display your title in a SEO-friendly way.
+- [Meta description tag](https://github.com/elightup/slim-seo/wiki/Meta-Description-Tag): auto generate from posts/pages excerpt or content.
+- [Meta robots tag](https://github.com/elightup/slim-seo/wiki/Meta-Robots-Tag): decide which pages are indexed and which ones not.
+- [Open Graph](https://github.com/elightup/slim-seo/wiki/Open-Graph): share your posts on Facebook beautifully.
+- [Twitter Card](https://github.com/elightup/slim-seo/wiki/Twitter-Card): share your posts on Twitter beautifully.
 
-The meta description tag is automatically generated from the post excerpt or post content (in case you didn't enter post excerpt). For categories, post tags or custom taxonomies, their description will be used as meta description.
-
-All of these operations are automatically done by the **Slim SEO** plugin. And you don't need to configure anything.
-
-#### 3. Optimize Open Graph tags for sharing on Facebook
-
-**Slim SEO** automatically optimizes and displays Open Graph meta tags for your posts. Thus your posts will be displayed beautifully when sharing on Facebook.
-
-#### 4. Optimize for Twitter
-
-When sharing posts on Twitter, **Slim SEO** automatically optimizes the article to be displayed in a large card form, a beautiful and highly interactive style.
-
-#### 5. Create XML Sitemap
+#### 2. [XML Sitemap](https://github.com/elightup/slim-seo/wiki/Sitemap)
 
 **Slim SEO** automatically generates XML sitemap (at `domain.com/sitemap.xml`) to submit to search engines. With XML sitemaps, your website are indexed fast and completely.
 
-#### 6. Redirect attachment page to parent post page
+#### 3. [Breadcrumbs](https://github.com/elightup/slim-seo/wiki/Breadcrumbs)
 
-When you upload any file to WordPress, WordPress creates an attachment page for that file. This page provides very little information about the file and the page looks quite empty. As search engines already index the files, allowing attachment pages to be indexed make duplicated content and increase the bounce rate. It's better to disable the attachment pages.
+The plugin allows you to output a breadcrumb trail on your website easily. It uses schema.org syntax which is compatible with Google Structured Data recommendation. See [documentation](https://github.com/elightup/slim-seo/wiki/Breadcrumbs) for details.
 
-Without any configuration from users, **Slim SEO** will help you to disable the attachment pages automatically and redirects them to the parent posts. Users will see the real post with real content and thus, no empty pages and decrease the bounce rate.
+#### 4. [JSON-LD Structured Data](https://github.com/elightup/slim-seo/wiki/JSON-LD)
+
+JSON-LD is a way that describes structured data for search engines. Based on the data provided, search engines can show the content in the search results page in a more appealing way.
+
+*Slim SEO* automatically adds the some structured data to the website via JSON-LD which makes your website more SEO-friendly.
+
+#### 5. [Auto Redirection](https://github.com/elightup/slim-seo/wiki/Auto-Redirection)
+
+- Auto redirect attachment page to the attachment file URL.
+- Auto redirect author page to the homepage if the website has only one author or the author doesn't have any posts.
+
+To know more about *Slim SEO* features, please see the [Wiki](https://github.com/elightup/slim-seo/wiki).
 
 ### Who should use Slim SEO
 
 Everyone can use **Slim SEO**.
 
 However, **Slim SEO** is perfecly suitable for users who prefer simplicity or do not like the complicated options that other SEO plugins provide. It's also a good choice for users with little SEO knowledge and just want to use SEO plugins to automate their jobs.
-
-If you need advanced options for SEO, we recommend using the Yoast SEO plugin.
 
 == Installation ==
 
@@ -126,6 +127,37 @@ The sitemap URL is located at `domain.com/sitemap.xml`.
 == Upgrade Notice ==
 
 == Changelog ==
+
+= 1.5.0 =
+- Added: Added excerpt to pages to let users customize meta description, especially for static homepage.
+- Added: Added support for [JSON-LD structured data](https://github.com/elightup/slim-seo/wiki/JSON-LD). Supported Website data (including search box) and Breadcrumbs.
+- Added: [Redirect author page](https://github.com/elightup/slim-seo/wiki/Auto-Redirection) to homepage if no posts or the website has only one user.
+- Added: Added support for [meta robots tag](https://github.com/elightup/slim-seo/wiki/Meta-Robots-Tag).
+	- Do not index the follow links:
+		- search results
+		- 404
+		- feed
+		- private posts
+		- page with no content
+	- Do not follow links:
+		- register
+		- login
+
+= 1.4.0 =
+- Added: Added notification for SEO settings errors in the admin.
+- Added: Added link to original post in the feed.
+- Changed: Flushed rewrite rules on plugin activate/deactivate to make Sitemap URL works automatically.
+- Fixed: Fixed shortcodes in post content not parsed in meta description. Fixed for page builders like Divi.
+
+= 1.3.1 =
+- Changed: Redirect attachment page to the attachment URL (image or file URL) instead of parent post. This allows users to see the full-size image. Works when users insert a gallery into post and they want to see full-size images.
+
+= 1.3.0 =
+- Added: Added breadcrumbs functionality. Use `[slim_seo_breadcrumbs]` shortcode to output in your template files. See [documentation](https://github.com/elightup/slim-seo/wiki/Breadcrumbs).
+
+= 1.2.0 =
+- Added: Added sitemap URL to robots.txt
+- Added: Auto add missing alt attribute for images.
 
 = 1.1.0 =
 - Added: redirect attachment page to parent post.
