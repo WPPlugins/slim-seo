@@ -5,7 +5,7 @@
  * Description: A fast and automated SEO plugin for WordPress.
  * Author:      eLightUp
  * Author URI:  https://elightup.com
- * Version:     1.5.0
+ * Version:     1.5.1
  * Text Domain: slim-seo
  * Domain Path: /languages
  */
@@ -29,7 +29,7 @@ if ( is_admin() ) {
 } else {
     new SlimSEO\AutoRedirection();
 	new SlimSEO\Feed();
-	new SlimSEO\JsonLd();
+	new SlimSEO\Schema();
 	new SlimSEO\MetaTags\Robots();
 	new SlimSEO\Cleaner();
 }
