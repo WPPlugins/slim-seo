@@ -5,10 +5,12 @@
  * Description: A fast and automated SEO plugin for WordPress.
  * Author:      eLightUp
  * Author URI:  https://elightup.com
- * Version:     1.5.1
+ * Version:     2.0.0
  * Text Domain: slim-seo
  * Domain Path: /languages
  */
+
+namespace SlimSEO;
 
 defined( 'ABSPATH' ) || die;
 
@@ -17,24 +19,8 @@ define( 'SLIM_SEO_URL', plugin_dir_url( __FILE__ ) );
 
 require __DIR__ . '/vendor/autoload.php';
 
-$slim_seo_title = new SlimSEO\MetaTags\Title();
-$slim_seo_description = new SlimSEO\MetaTags\Description();
-new SlimSEO\MetaTags\OpenGraph( $slim_seo_title, $slim_seo_description );
-new SlimSEO\MetaTags\Twitter();
-new SlimSEO\Sitemaps\Manager();
-new SlimSEO\ImagesAlt();
-new SlimSEO\Breadcrumbs();
-if ( is_admin() ) {
-	new SlimSEO\Notification();
-} else {
-    new SlimSEO\AutoRedirection();
-	new SlimSEO\Feed();
-	new SlimSEO\Schema();
-	new SlimSEO\MetaTags\Robots();
-	new SlimSEO\Cleaner();
-}
-
-new SlimSEO\Activator( __FILE__ );
-new SlimSEO\Deactivator( __FILE__ );
+( new Plugin )->register_services();
+new Activator( __FILE__ );
+new Deactivator( __FILE__ );
 
 load_plugin_textdomain( 'slim-seo', false, basename( __DIR__ ) . '/languages/' );
