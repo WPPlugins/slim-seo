@@ -1,36 +1,8 @@
 ( function ( window, document, wp, $, ss ) {
 	let contentEditor;
 
-	function isBlockEditor() {
-		return document.body.classList.contains( 'block-editor-page' );
-	}
-
-	function normalize( string ) {
-		return string ? string.replace( /<[^>]+>/gm, '' ).replace( /\s+/gm, ' ' ).trim() : '';
-	}
-
-	function toggleTabs() {
-		const tabButtons = document.querySelectorAll( '.ss-tab-nav > button' );
-		const tabs = document.querySelectorAll( '.ss-tab' );
-
-		function clickHandle( e ) {
-			e.preventDefault();
-
-			const target = e.target.getAttribute( 'data-tab' );
-
-			tabButtons.forEach( button => button.classList.remove( 'ss-active' ) );
-			tabs.forEach( tab => {
-				tab.classList.remove( 'ss-active' );
-				if ( tab.classList.contains( target ) ) {
-					tab.classList.add( 'ss-active' );
-				}
-			} );
-
-			e.target.classList.add( 'ss-active' );
-		}
-
-		tabButtons.forEach( button => button.addEventListener( 'click', clickHandle ) );
-	}
+	const isBlockEditor = () => document.body.classList.contains( 'block-editor-page' );
+	const normalize = string => string ? string.replace( /<[^>]+>/gm, '' ).replace( /\s+/gm, ' ' ).trim() : '';
 
 	function openMediaPopup() {
 		let frame;
@@ -138,6 +110,9 @@
 			this.updatePreview = this.updatePreview.bind( this );
 		}
 		get generated() {
+			if ( ! this.ref ) {
+				return '';
+			}
 			const value = this.ref.value;
 			return this.truncate ? value.substring( 0, this.max ) : value;
 		}
@@ -157,13 +132,21 @@
 		}
 		addEventListener() {
 			this.input.addEventListener( this.updateCounter );
-			this.ref.addEventListener( this.updateCounter );
-			this.ref.addEventListener( this.updatePreview );
+			if ( this.ref ) {
+				this.ref.addEventListener( this.updateCounter );
+				this.ref.addEventListener( this.updatePreview );
+			}
 		}
 		init() {
 			this.updatePreview();
 			this.updateCounter();
 			this.addEventListener();
+		}
+	}
+
+	class HomeTitleField extends Field {
+		get generated() {
+			return `${ss.site.title} - ${ss.site.description}`;
 		}
 	}
 
@@ -183,7 +166,6 @@
 		}
 	}
 
-	toggleTabs();
 	openMediaPopup();
 
 	// Post.
@@ -200,5 +182,13 @@
 		const termDescription = new Field( new Input( '#ss-description' ), new Input( '#description' ), 50, 160, true );
 		termTitle.init();
 		termDescription.init();
+	}
+
+	// Settings page (for homepage)
+	if ( document.body.classList.contains( 'settings_page_slim-seo' ) ) {
+		const HomeTitleInput = new HomeTitleField( new Input( '#ss-title' ), null, 0, 60 );
+		const homeDescription = new Field( new Input( '#ss-description' ), null, 50, 160, true );
+		HomeTitleInput.init();
+		homeDescription.init();
 	}
 } )( window, document, wp, jQuery, ss );

@@ -4,10 +4,12 @@ namespace SlimSEO\MetaTags;
 class OpenGraph {
 	private $title;
 	private $description;
+	private $url;
 
-	public function __construct( Title $title, Description $description ) {
+	public function __construct( Title $title, Description $description, CanonicalUrl $url ) {
 		$this->title       = $title;
 		$this->description = $description;
+		$this->url         = $url;
 	}
 
 	public function setup() {
@@ -73,9 +75,10 @@ class OpenGraph {
 		static $image;
 		static $ran = false;
 
-		if ( ! $ran && ( is_singular() || is_tax() || is_category() || is_tag() ) ) {
-			$image = is_singular() ? $this->get_singular_image() : $this->get_term_image();
-			$ran   = true;
+		if ( ! $ran ) {
+			$image_obj = new Image( 'facebook_image' );
+			$image     = $image_obj->get_value();
+			$ran       = true;
 		}
 
 		$keys = [
@@ -87,35 +90,12 @@ class OpenGraph {
 		return isset( $image[ $keys[ $key ] ] ) ? $image[ $keys[ $key ] ] : null;
 	}
 
-	private function get_singular_image() {
-		$data = get_post_meta( get_queried_object_id(), 'slim_seo', true );
-		if ( ! empty( $data['facebook_image'] ) ) {
-			return [$data['facebook_image']];
-		}
-		return has_post_thumbnail() ? wp_get_attachment_image_src( get_post_thumbnail_id(), 'full' ) : null;
-	}
-
-	private function get_term_image() {
-		$data = get_term_meta( get_queried_object_id(), 'slim_seo', true );
-		return empty( $data['facebook_image'] ) ? null : [$data['facebook_image']];
-	}
-
 	private function get_description() {
 		return $this->description->get_description();
 	}
 
 	private function get_url() {
-		if ( is_singular() ) {
-			return get_permalink();
-		}
-		$queried_object = get_queried_object();
-		if ( is_category() || is_tag() || is_tax() ) {
-			return get_term_link( $queried_object );
-		}
-		if ( is_post_type_archive() ) {
-			return get_post_type_archive_link( $queried_object->name );
-		}
-		return null;
+		return $this->url->get_url();
 	}
 
 	private function get_locale() {

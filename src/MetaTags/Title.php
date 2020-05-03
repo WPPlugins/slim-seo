@@ -2,10 +2,11 @@
 namespace SlimSEO\MetaTags;
 
 class Title {
+	use Context;
+
 	public function setup() {
 		add_action( 'after_setup_theme', [ $this, 'add_title_tag_support' ] );
 		add_filter( 'pre_get_document_title', [ $this, 'filter_title' ] );
-		add_filter( 'pre_get_document_title', [ __NAMESPACE__ . '\Helper', 'normalize' ], 99 );
 	}
 
 	public function add_title_tag_support() {
@@ -17,32 +18,31 @@ class Title {
 	}
 
 	public function filter_title( $title ) {
-		$custom_title = '';
-
-		if ( is_home() || is_singular() ) {
-			$custom_title = $this->get_singular_title();
-		}
-		if ( is_category() || is_tag() || is_tax() ) {
-			$custom_title = $this->get_term_title();
-		}
+		$custom_title = $this->get_value();
 
 		$title = $custom_title ?: $title;
 		$title = apply_filters( 'slim_seo_meta_title', $title, $this );
+		$title = Helper::normalize( $title );
 
 		return $title;
+	}
+
+	private function get_home_value() {
+		$data = get_option( 'slim_seo' );
+		return isset( $data['home_title'] ) ? $data['home_title'] : null;
 	}
 
 	/**
 	 * Make public to allow access from other class. See Integration/WooCommerce.
 	 */
-	public function get_singular_title( $post_id = null ) {
+	public function get_singular_value( $post_id = null ) {
 		$post_id = $post_id ?: get_queried_object_id();
 		$data    = get_post_meta( $post_id, 'slim_seo', true );
-		return ! empty( $data['title'] ) ? $data['title'] : null;
+		return isset( $data['title'] ) ? $data['title'] : null;
 	}
 
-	private function get_term_title() {
+	private function get_term_value() {
 		$data = get_term_meta( get_queried_object_id(), 'slim_seo', true );
-		return ! empty( $data['title'] ) ? $data['title'] : null;
+		return isset( $data['title'] ) ? $data['title'] : null;
 	}
 }
