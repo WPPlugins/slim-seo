@@ -41,7 +41,7 @@ class Manager {
 		if ( 0 === strpos( $type, 'post-type-' ) ) {
 			$post_type = substr( $type, 10 );
 			$page      = 1;
-			if ( preg_match( '/(.+)-(\d)$/', $post_type, $matches ) && post_type_exists( $matches[1] ) ) {
+			if ( preg_match( '/(.+)-(\d+)$/', $post_type, $matches ) && post_type_exists( $matches[1] ) ) {
 				$post_type = $matches[1];
 				$page      = $matches[2];
 			}
@@ -51,7 +51,12 @@ class Manager {
 
 		if ( 0 === strpos( $type, 'taxonomy-' ) ) {
 			$taxonomy = substr( $type, 9 );
-			$sitemap  = new Taxonomy( $taxonomy );
+			$page     = 1;
+			if ( preg_match( '/(.+)-(\d+)$/', $taxonomy, $matches ) && taxonomy_exists( $matches[1] ) ) {
+				$taxonomy = $matches[1];
+				$page     = $matches[2];
+			}
+			$sitemap  = new Taxonomy( $taxonomy, $page );
 			$sitemap->output();
 		}
 
