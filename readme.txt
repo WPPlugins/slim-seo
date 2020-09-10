@@ -5,7 +5,7 @@ Tags: seo, search engine optimization, google, facebook, twitter, meta tags, met
 Requires at least: 4.5
 Tested up to: 5.5.1
 Requires PHP: 5.6
-Stable tag: 3.5.2
+Stable tag: 3.5.3
 License: GPL v3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -130,8 +130,12 @@ The sitemap URL is located at `domain.com/sitemap.xml`.
 
 == Changelog ==
 
+= 3.5.3 - 2020-09-10 =
+- Add support for Velocity plugin.
+
 = 3.5.2 - 2020-09-05 =
 - Fix SEO settings not appear for WooCommerce categories.
+- Add Settings link on the plugin row.
 
 = 3.5.1 - 2020-08-10 =
 - Hotfix for not checking Google Web Stories.
