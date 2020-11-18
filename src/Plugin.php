@@ -15,6 +15,8 @@ class Plugin {
 		$this->services['images_alt'] = new ImagesAlt;
 
 		$this->services['oxygen'] = new Integrations\Oxygen;
+		$this->services['elementor'] = new Integrations\Elementor;
+		$this->services['beaver_builder'] = new Integrations\BeaverBuilder;
 
 		// Admin only.
 		if ( is_admin() ) {
@@ -40,15 +42,12 @@ class Plugin {
 
 		$this->services['woocommerce'] = new Integrations\WooCommerce;
 		$this->services['genesis'] = new Integrations\Genesis;
-		$this->services['beaver_builder'] = new Integrations\BeaverBuilder;
 		$this->services['lifterlms'] = new Integrations\LifterLMS;
 		$this->services['jetpack'] = new Integrations\Jetpack;
 		$this->services['polylang'] = new Integrations\Polylang;
 		$this->services['wpml'] = new Integrations\WPML;
 		$this->services['amp'] = new Integrations\AMP( $this->services['schema'] );
 		$this->services['web_stories'] = new Integrations\WebStories(
-			$this->services['meta_title'],
-			$this->services['meta_description'],
 			$this->services['open_graph'],
 			$this->services['twitter_cards'],
 			$this->services['schema']
