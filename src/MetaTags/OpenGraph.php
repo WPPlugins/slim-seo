@@ -33,13 +33,17 @@ class OpenGraph {
 			'og:updated_time',
 			'article:section',
 			'article:tag',
+			'article:author',
 		] );
 		foreach ( $properties as $property ) {
-			$getter = 'get_' . strtr( $property, [
+			$short_name = strtr( $property, [
 				'og:' => '',
 				':'   => '_',
 			] );
-			$this->output_tag( $property, $this->$getter() );
+			$getter = "get_{$short_name}";
+			$value = $this->$getter();
+			$value = apply_filters( "slim_seo_open_graph_{$short_name}", $value, $property );
+			$this->output_tag( $property, $value );
 		}
 	}
 
@@ -145,6 +149,14 @@ class OpenGraph {
 		}
 		$tags = get_the_tags();
 		return is_array( $tags ) ? wp_list_pluck( $tags, 'name' ) : null;
+	}
+
+	private function get_article_author() {
+		if ( ! is_singular() ) {
+			return null;
+		}
+		$author = get_userdata( get_queried_object()->post_author );
+		return $author->display_name;
 	}
 
 	private function output_tag( $property, $content ) {
