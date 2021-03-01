@@ -25,24 +25,24 @@ class InstalledVersions
 private static $installed = array (
   'root' => 
   array (
-    'pretty_version' => '3.9.2',
-    'version' => '3.9.2.0',
+    'pretty_version' => '3.9.3',
+    'version' => '3.9.3.0',
     'aliases' => 
     array (
     ),
-    'reference' => 'ce0d424f90bedc748d90d554135930faaf4312cb',
+    'reference' => 'eca190a896916ca80cce962437a211b4d4bcc8bb',
     'name' => 'elightup/slim-seo',
   ),
   'versions' => 
   array (
     'elightup/slim-seo' => 
     array (
-      'pretty_version' => '3.9.2',
-      'version' => '3.9.2.0',
+      'pretty_version' => '3.9.3',
+      'version' => '3.9.3.0',
       'aliases' => 
       array (
       ),
-      'reference' => 'ce0d424f90bedc748d90d554135930faaf4312cb',
+      'reference' => 'eca190a896916ca80cce962437a211b4d4bcc8bb',
     ),
   ),
 );
