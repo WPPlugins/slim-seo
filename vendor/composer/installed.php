@@ -1,24 +1,24 @@
 <?php return array (
   'root' => 
   array (
-    'pretty_version' => '3.9.4',
-    'version' => '3.9.4.0',
+    'pretty_version' => '3.10.0',
+    'version' => '3.10.0.0',
     'aliases' => 
     array (
     ),
-    'reference' => '0f0298ea55d45aa95421d5562cd6e2b59a872f9d',
+    'reference' => '48154de3baacf45fec4a2a9bc26967931875ab97',
     'name' => 'elightup/slim-seo',
   ),
   'versions' => 
   array (
     'elightup/slim-seo' => 
     array (
-      'pretty_version' => '3.9.4',
-      'version' => '3.9.4.0',
+      'pretty_version' => '3.10.0',
+      'version' => '3.10.0.0',
       'aliases' => 
       array (
       ),
-      'reference' => '0f0298ea55d45aa95421d5562cd6e2b59a872f9d',
+      'reference' => '48154de3baacf45fec4a2a9bc26967931875ab97',
     ),
   ),
 );
