@@ -11,21 +11,21 @@ abstract class Base {
 	public function __construct( $context = null, $url = null ) {
 		$this->url     = $url ?: $this->get_current_url();
 		$this->context = $context ?: $this->get_type();
-		$this->id      = $this->url . '#' . $this->context;
+		$this->id      = trailingslashit( $this->url ) . '#' . $this->context;
 	}
 
 	public function is_active() {
 		return apply_filters( "slim_seo_schema_{$this->context}_enable", true );
 	}
 
-	private function get_current_url() {
+	private function get_current_url(): string {
 		global $wp;
 
-		$url = add_query_arg( [], $wp->request );
-		$url = home_url( $url );
+		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput
+		$url = home_url( add_query_arg( [], $wp->request ) );
+		$url = esc_url( wp_strip_all_tags( $url ) );
 		$url = strtok( $url, '#' );
 		$url = strtok( $url, '?' );
-
 		return $url;
 	}
 
@@ -61,5 +61,5 @@ abstract class Base {
 		return $schema;
 	}
 
-	abstract function generate();
+	abstract public function generate();
 }

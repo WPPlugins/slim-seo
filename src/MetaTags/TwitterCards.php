@@ -1,11 +1,17 @@
 <?php
 namespace SlimSEO\MetaTags;
 
-class TwitterCards {
-	use Context;
+use SlimSEO\Helpers\Option;
 
-	public function setup() {
-		add_action( 'wp_head', [ $this, 'output' ] );
+class TwitterCards {
+	private $image_obj;
+
+	public function __construct() {
+		$this->image_obj = new Image( 'twitter_image' );
+	}
+
+	public function setup(): void {
+		add_action( 'slim_seo_head', [ $this, 'output' ] );
 	}
 
 	/**
@@ -13,33 +19,30 @@ class TwitterCards {
 	 *
 	 * @link https://developer.twitter.com/en/docs/tweets/optimize-with-cards/guides/getting-started
 	 */
-	public function output() {
-		echo '<meta name="twitter:card" content="summary_large_image">', "\n";
+	public function output(): void {
+		$type = apply_filters( 'slim_seo_twitter_card_type', 'summary_large_image' );
+		echo '<meta name="twitter:card" content="', esc_attr( $type ), '">', "\n";
 
-		$default_image = $this->get_default_image();
-		$image_obj = new Image( 'twitter_image' );
-		$image     = $image_obj->get_value() ?: $default_image;
+		$image = $this->image_obj->get_value() ?: $this->get_default_image();
+		$image = $image['src'] ?? '';
+		$image = apply_filters( 'slim_seo_twitter_card_image', $image );
 		if ( ! empty( $image ) ) {
-			echo '<meta name="twitter:image" content="' . esc_url( $image[0] ) . '">', "\n";
+			echo '<meta name="twitter:image" content="', esc_url( $image ), '">', "\n";
 		}
 
 		$site = $this->get_site();
+		$site = apply_filters( 'slim_seo_twitter_card_site', $site );
 		if ( $site ) {
-			echo '<meta name="twitter:site" content="' . esc_attr( $site ) . '">', "\n";
+			echo '<meta name="twitter:site" content="', esc_attr( $site ), '">', "\n";
 		}
 	}
 
-	private function get_default_image() {
-		$data = get_option( 'slim_seo' );
-		if ( empty( $data[ 'default_twitter_image' ] ) ) {
-			return null;
-		}
-		$image_id = attachment_url_to_postid( $data[ 'default_twitter_image' ] );
-		return $image_id ? wp_get_attachment_image_src( $image_id, 'full' ) : [ $data[ 'default_twitter_image' ] ];
+	private function get_default_image(): array {
+		$url = Option::get( 'default_twitter_image', '' );
+		return $url ? $this->image_obj->get_data_from_url( $url ) : [];
 	}
 
-	private function get_site() {
-		$data = get_option( 'slim_seo' );
-		return empty( $data[ 'twitter_site' ] ) ? null : $data[ 'twitter_site' ];
+	private function get_site(): string {
+		return Option::get( 'twitter_site', '' );
 	}
 }

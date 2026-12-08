@@ -1,22 +1,26 @@
 <?php
 namespace SlimSEO\MetaTags;
 
+use SlimSEO\Helpers\Option;
+
 class OpenGraph {
 	private $title;
 	private $description;
 	private $url;
+	private $image_obj;
 
 	public function __construct( Title $title, Description $description, CanonicalUrl $url ) {
 		$this->title       = $title;
 		$this->description = $description;
 		$this->url         = $url;
+		$this->image_obj   = new Image( 'facebook_image' );
 	}
 
-	public function setup() {
-		add_action( 'wp_head', [ $this, 'output' ] );
+	public function setup(): void {
+		add_action( 'slim_seo_head', [ $this, 'output' ] );
 	}
 
-	public function output() {
+	public function output(): void {
 		$properties = apply_filters( 'slim_seo_open_graph_tags', [
 			'og:title',
 			'og:type',
@@ -33,7 +37,6 @@ class OpenGraph {
 			'og:updated_time',
 			'article:section',
 			'article:tag',
-			'article:author',
 			'fb:app_id',
 		] );
 		foreach ( $properties as $property ) {
@@ -42,19 +45,19 @@ class OpenGraph {
 				'fb:' => '',
 				':'   => '_',
 			] );
-			$getter = "get_{$short_name}";
-			$value = $this->$getter();
-			$value = apply_filters( "slim_seo_open_graph_{$short_name}", $value, $property );
+			$getter     = "get_{$short_name}";
+			$value      = method_exists( $this, $getter ) ? $this->$getter() : '';
+			$value      = apply_filters( "slim_seo_open_graph_{$short_name}", $value, $property );
 			$this->output_tag( $property, $value );
 		}
 	}
 
-	private function get_title() {
+	private function get_title(): string {
 		return $this->title->get_title();
 	}
 
-	private function get_type() {
-		return is_singular() ? 'article' : 'website';
+	private function get_type(): string {
+		return is_singular() && ! is_front_page() ? 'article' : 'website';
 	}
 
 	private function get_image() {
@@ -70,99 +73,75 @@ class OpenGraph {
 	}
 
 	private function get_image_alt() {
-		if ( ! is_singular() ) {
-			return null;
-		}
-		return get_post_meta( get_post_thumbnail_id(), '_wp_attachment_image_alt', true );
+		return $this->get_image_attribute( 'alt' );
 	}
 
-	private function get_image_attribute( $key ) {
-		static $image;
-		static $ran = false;
-
-		if ( ! $ran ) {
-			$default_image = $this->get_default_image();
-			$image_obj     = new Image( 'facebook_image' );
-			$image         = $image_obj->get_value() ?: $default_image;
-			$ran           = true;
+	private function get_image_attribute( string $key ) {
+		static $image = null;
+		if ( $image === null ) {
+			$image = $this->image_obj->get_value() ?: $this->get_default_image();
 		}
-
-		$keys = [
-			'src'    => 0,
-			'width'  => 1,
-			'height' => 2,
-		];
-
-		return isset( $image[ $keys[ $key ] ] ) ? $image[ $keys[ $key ] ] : null;
+		return $image[ $key ] ?? null;
 	}
 
-	private function get_default_image() {
-		$data = get_option( 'slim_seo' );
-		if ( empty( $data[ 'default_facebook_image' ] ) ) {
-			return null;
-		}
-		$image_id = attachment_url_to_postid( $data[ 'default_facebook_image' ] );
-		return $image_id ? wp_get_attachment_image_src( $image_id, 'full' ) : [ $data[ 'default_facebook_image' ] ];
+	private function get_default_image(): array {
+		$url = Option::get( 'default_facebook_image', '' );
+		return $url ? $this->image_obj->get_data_from_url( $url ) : [];
 	}
 
-	private function get_description() {
+	private function get_description(): string {
 		return $this->description->get_description();
 	}
 
-	private function get_url() {
+	private function get_url(): string {
 		return $this->url->get_url();
 	}
 
-	private function get_locale() {
+	private function get_locale(): string {
 		return get_locale();
 	}
 
-	private function get_site_name() {
+	private function get_site_name(): string {
 		return get_bloginfo( 'name' );
 	}
 
-	private function get_article_published_time() {
-		return is_singular() ? date( 'c', strtotime( get_queried_object()->post_date_gmt ) ) : null;
+	private function get_article_published_time(): string {
+		return is_singular() && ! is_front_page() ? wp_date( 'c', strtotime( get_queried_object()->post_date_gmt ) ) : '';
 	}
 
-	private function get_article_modified_time() {
-		return is_singular() ? date( 'c', strtotime( get_queried_object()->post_modified_gmt ) ) : null;
+	private function get_article_modified_time(): string {
+		return is_singular() && ! is_front_page() ? wp_date( 'c', strtotime( get_queried_object()->post_modified_gmt ) ) : '';
 	}
 
-	private function get_updated_time() {
+	private function get_updated_time(): string {
 		return $this->get_article_modified_time();
 	}
 
-	private function get_article_section() {
+	private function get_article_section(): string {
 		if ( ! is_single() || 'post' !== get_post_type() ) {
-			return null;
+			return '';
 		}
 		$categories = get_the_category();
 		if ( empty( $categories ) ) {
-			return null;
+			return '';
 		}
 		$category = reset( $categories );
 		return $category->name;
 	}
 
-	private function get_article_tag() {
+	private function get_article_tag(): array {
 		if ( ! is_single() || 'post' !== get_post_type() ) {
-			return null;
+			return [];
 		}
 		$tags = get_the_tags();
-		return is_array( $tags ) ? wp_list_pluck( $tags, 'name' ) : null;
+		return is_array( $tags ) ? wp_list_pluck( $tags, 'name' ) : [];
 	}
 
-	private function get_article_author() {
-		return is_singular() ? get_the_author_meta( 'display_name', get_queried_object()->post_author ) : null;
+	private function get_app_id(): string {
+		return Option::get( 'facebook_app_id', '' );
 	}
 
-	private function get_app_id() {
-		$data = get_option( 'slim_seo' );
-		return empty( $data[ 'facebook_app_id' ] ) ? null : $data[ 'facebook_app_id' ];
-	}
-
-	private function output_tag( $property, $content ) {
+	private function output_tag( string $property, $content ) {
 		if ( ! $content ) {
 			return;
 		}

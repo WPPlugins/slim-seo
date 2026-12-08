@@ -1,11 +1,13 @@
 <?php
 namespace SlimSEO\MetaTags;
 
+defined( 'ABSPATH' ) || die;
+
 class RelLinks {
 	use Context;
 
 	public function setup() {
-		add_action( 'wp_head', [ $this, 'output' ] );
+		add_action( 'slim_seo_head', [ $this, 'output' ] );
 	}
 
 	public function output() {
@@ -16,19 +18,16 @@ class RelLinks {
 
 		$links = $this->get_links();
 		if ( isset( $links['next'] ) ) {
-			echo '<link rel="next" href="', esc_url( $links['next'] ), '" />', "\n";
+			echo '<link rel="next" href="', esc_url( $links['next'] ), '">', "\n";
 		}
 		if ( isset( $links['prev'] ) ) {
-			echo '<link rel="prev" href="', esc_url( $links['prev'] ), '" />', "\n";
+			echo '<link rel="prev" href="', esc_url( $links['prev'] ), '">', "\n";
 		}
 	}
 
-	private function get_links() {
-		$url = $this->get_value();
-		$links = [
-			'prev' => null,
-			'next' => null
-		];
+	private function get_links(): array {
+		$url   = $this->get_value();
+		$links = [];
 
 		global $wp_query;
 		$paged = max( 1, get_query_var( 'paged' ) );
@@ -42,32 +41,32 @@ class RelLinks {
 		return $links;
 	}
 
-	private function build_link( $url, $paged ) {
-		if ( '' == get_option( 'permalink_structure' ) ) {
-			$url = add_query_arg( 'paged', $paged, $url );
-		} else {
-			$url = trailingslashit( $url ) . 'page/' . user_trailingslashit( $paged, 'paged' );
+	private function build_link( string $url, int $paged ): string {
+		if ( get_option( 'permalink_structure' ) ) {
+			return $paged === 1 ? $url : trailingslashit( $url ) . 'page/' . user_trailingslashit( $paged, 'paged' );
 		}
-		return $url;
+
+		return add_query_arg( 'paged', $paged, $url );
 	}
 
-	private function get_home_value() {
+	private function get_home_value(): string {
 		return home_url( '/' );
 	}
 
-	private function get_singular_value() {
-		return get_permalink( get_queried_object() );
+	private function get_singular_value(): string {
+		return get_permalink( $this->get_queried_object() );
 	}
 
-	private function get_term_value() {
-		return get_term_link( get_queried_object() );
+	private function get_term_value(): string {
+		$term_link = get_term_link( $this->get_queried_object() );
+		return is_string( $term_link ) ? $term_link : '';
 	}
 
-	private function get_post_type_archive_value() {
-		return get_post_type_archive_link( get_queried_object()->name );
+	private function get_post_type_archive_value(): string {
+		return get_post_type_archive_link( $this->get_queried_object()->name );
 	}
 
-	private function get_author_value() {
-		return get_author_posts_url( get_queried_object_id() );
+	private function get_author_value(): string {
+		return get_author_posts_url( $this->get_queried_object_id() );
 	}
 }
